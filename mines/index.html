@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LJ.BET - Login</title>
+  <style>
+    /* ======== RESET ======== */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, #0b0c10 0%, #000 100%);
+      position: relative;
+      color: #fff;
+    }
+
+    /* ======== PARTICULAS ======== */
+    canvas#particles {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 0;
+    }
+
+    /* ======== CONTAINER ======== */
+    .login-container {
+      position: relative;
+      z-index: 2;
+      background: rgba(15, 15, 15, 0.849);
+      border: 2px solid rgba(0, 255, 255, 0.3);
+      border-radius: 15px;
+      box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+      padding: 50px 70px;
+      text-align: center;
+      backdrop-filter: blur(10px);
+      opacity: 0;
+      transform: translateY(50px);
+      animation: fadeInUp 1.2s ease-out forwards;
+      animation-delay: 0.5s;
+    }
+
+    @keyframes fadeInUp {
+      0% { opacity: 0; transform: translateY(50px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ======== LOGO CONTAINER ======== */
+    .logo-wrapper {
+      position: relative;
+      display: inline-block;
+      margin-bottom: 30px;
+    }
+
+    /* Círculo Neon Pulsante ao redor do logo */
+    .neon-circle {
+      width: 150px;
+      height: 150px;
+      border-radius: 50%;
+      border: 3px solid #00ffff;
+      box-shadow: 0 0 20px #00ffff, 0 0 40px #00cccc, 0 0 60px #00ffff;
+      animation: neonPulse 2s infinite alternate;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 15px;
+    }
+
+    @keyframes neonPulse {
+      from {
+        box-shadow: 0 0 15px #00ffff, 0 0 30px #00cccc, 0 0 45px #00ffff;
+        border-color: #00ffff;
+      }
+      to {
+        box-shadow: 0 0 25px #00ffff, 0 0 60px #00ffff, 0 0 90px #00cccc;
+        border-color: #00cccc;
+      }
+    }
+
+    /* ======== IMAGEM DO LOGO ======== */
+    .neon-circle img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  filter: drop-shadow(0 0 20px #00ffff);
+}
+
+    /* ======== TEXTO DO LOGO ======== */
+    .logo-text {
+      font-size: 2.2rem;
+      font-weight: bold;
+      color: #0ff;
+      text-shadow: 0 0 10px #0ff,
+                   0 0 20px #00ffff,
+                   0 0 40px #00cccc,
+                   0 0 80px #00ffff;
+      animation: pulseText 2s infinite alternate;
+      letter-spacing: 2px;
+    }
+
+    @keyframes pulseText {
+      from {
+        text-shadow: 0 0 10px #0ff, 0 0 20px #00ffff, 0 0 40px #00cccc, 0 0 60px #00ffff;
+      }
+      to {
+        text-shadow: 0 0 20px #00ffff, 0 0 40px #00ffff, 0 0 80px #00cccc, 0 0 100px #00ffff;
+      }
+    }
+
+    /* ======== INPUTS ======== */
+    input {
+      width: 100%;
+      padding: 12px;
+      margin: 10px 0;
+      border: none;
+      border-radius: 5px;
+      outline: none;
+      background: rgba(255, 255, 255, 0.1);
+      color: #0ff;
+      font-size: 1rem;
+      box-shadow: inset 0 0 5px #0ff;
+      transition: all 0.3s;
+    }
+
+    input:focus {
+      box-shadow: 0 0 15px #00ffff;
+      background: rgba(0, 255, 255, 0.1);
+    }
+
+    /* ======== BOTÃO ======== */
+    button {
+      width: 100%;
+      padding: 12px;
+      margin-top: 15px;
+      border: none;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #00ffff, #0066ff);
+      color: #000;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      box-shadow: 0 0 20px #00ffff;
+    }
+
+    button:hover {
+      background: linear-gradient(90deg, #00cccc, #00ffff);
+      box-shadow: 0 0 40px #00ffff;
+      transform: scale(1.05);
+    }
+
+    h2 {
+      color: #fff;
+      margin-bottom: 20px;
+      text-shadow: 0 0 10px #0ff;
+    }
+  </style>
+</head>
+<body>
+
+  <canvas id="particles"></canvas>
+
+  <div class="login-container">
+    <div class="logo-wrapper">
+      <div class="neon-circle">
+        <img src="imagens/logo.png" alt="Logo LJ.BET">
+      </div>
+      <div class="logo-text">LJ.BET</div>
+    </div>
+
+    <h2>Login</h2>
+    <form id="loginForm">
+      <input type="text" id="username" placeholder="Usuário" required>
+      <input type="password" id="password" placeholder="Senha" required>
+      <button type="submit">Entrar</button>
+    </form>
+  </div>
+
+  <!-- ======== EFEITO SONORO ======== -->
+  <audio id="clickSound" src="https://cdn.pixabay.com/audio/2022/03/15/audio_2b62e993a0.mp3" preload="auto"></audio>
+
+  <script>
+    // ======== REDIRECIONAMENTO + SOM ========
+    const clickSound = document.getElementById("clickSound");
+    document.getElementById("loginForm").addEventListener("submit", function(event) {
+      event.preventDefault();
+      clickSound.currentTime = 0;
+      clickSound.play();
+      setTimeout(() => {
+        window.location.href = "https://www.pragmaticplay.com/br/jogos/lucky-tiger-1000/?gamelang=en&cur=BRL";
+      }, 700);
+    });
+
+    // ======== PARTICULAS ========
+    const canvas = document.getElementById('particles');
+    const ctx = canvas.getContext('2d');
+    let particlesArray;
+
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+
+    window.addEventListener('resize', function(){
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+      init();
+    });
+
+    class Particle {
+      constructor(x, y, size, speedX, speedY) {
+        this.x = x;
+        this.y = y;
+        this.size = size;
+        this.speedX = speedX;
+        this.speedY = speedY;
+      }
+      update() {
+        this.x += this.speedX;
+        this.y += this.speedY;
+        if (this.size > 0.2) this.size -= 0.01;
+      }
+      draw() {
+        ctx.fillStyle = 'rgba(0, 255, 255, 0.8)';
+        ctx.beginPath();
+        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
+
+    function init() {
+      particlesArray = [];
+      const numberOfParticles = 120;
+      for (let i = 0; i < numberOfParticles; i++) {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height;
+        const size = Math.random() * 3 + 1;
+        const speedX = Math.random() * 1 - 0.5;
+        const speedY = Math.random() * 1 - 0.5;
+        particlesArray.push(new Particle(x, y, size, speedX, speedY));
+      }
+    }
+
+    function handleParticles() {
+      for (let i = 0; i < particlesArray.length; i++) {
+        const p = particlesArray[i];
+        p.update();
+        p.draw();
+        if (p.size <= 0.3) {
+          particlesArray.splice(i, 1);
+          const x = Math.random() * canvas.width;
+          const y = Math.random() * canvas.height;
+          const size = Math.random() * 3 + 1;
+          const speedX = Math.random() * 1 - 0.5;
+          const speedY = Math.random() * 1 - 0.5;
+          particlesArray.push(new Particle(x, y, size, speedX, speedY));
+        }
+      }
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      handleParticles();
+      requestAnimationFrame(animate);
+    }
+
+    init();
+    animate();
+  </script>
+
+</body>
+</html>
+
+
